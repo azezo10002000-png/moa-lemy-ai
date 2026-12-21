@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معلّمي الذكي | البكالوريا المصرية</title>
+<style>
+:root{--navy:#14233b;--blue:#315bd6;--mint:#dff5ef;--bg:#f4f7fb;--ink:#18243a;--muted:#718096;--line:#e6ebf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#14233b,#294d8f);color:white;padding:24px max(18px,calc((100% - 1120px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:23px;font-weight:800}.tag{font-size:12px;background:#ffffff20;padding:8px 12px;border-radius:20px}
+.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;line-height:1.7}.pill{background:#e8efff;color:#2449ad;padding:8px 12px;border-radius:20px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 20px #1b31500a}
+.card h3{margin:0 0 9px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.icon{font-size:25px;margin-bottom:10px}
+.panel{margin-top:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;border-radius:11px;padding:11px 15px;background:#e9eef7;color:#25344d;font-weight:700;cursor:pointer;font-family:inherit}.tab.active,button.primary{background:var(--blue);color:white}
+.section{display:none}.section.active{display:block}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}select,input,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px;background:white;font:inherit;color:var(--ink)}textarea{min-height:95px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{margin-top:12px;background:#f0f6ff;border:1px solid #dbe8ff;padding:14px;border-radius:12px;line-height:1.8;white-space:pre-wrap}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.subject{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+.q{padding:14px;border:1px solid var(--line);border-radius:13px;margin:12px 0}.q p{font-weight:700}.q label{font-weight:400;margin:8px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.7}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.subjects{grid-template-columns:1fr 1fr}}@media(max-width:500px){.grid,.row,.subjects{grid-template-columns:1fr}h1{font-size:21px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">🎓 معلّمي الذكي</div><div class="tag">الإصدار الأول · المرحلة الثانوية · نظام البكالوريا المصرية</div></div></header>
+<main class="wrap">
+<div class="welcome"><div><h1>أهلاً بك في رحلتك التعليمية</h1><div class="sub">افهم دروسك، اختبر نفسك، وتابع تقدمك خطوة بخطوة.</div></div><div class="pill">📘 الصفوف الثانوية · البكالوريا</div></div>
+<div class="grid">
+<div class="card"><div class="icon">🧠</div><h3>شرح مبسط</h3><p>اكتب اسم الموضوع وحدد المادة لتحصل على شرح منظم وأسئلة للمراجعة.</p></div>
+<div class="card"><div class="icon">✍️</div><h3>اختبارات تفاعلية</h3><p>تدرّب على أسئلة قصيرة واعرف نتيجتك فورًا.</p></div>
+<div class="card"><div class="icon">📈</div><h3>خطة مذاكرة</h3><p>نظّم وقتك ووزّع المراجعة على أيام الأسبوع.</p></div>
+</div>
+<div class="panel">
+<div class="tabs">
+<button class="tab active" data-tab="learn">شرح الدروس</button><button class="tab" data-tab="quiz">اختبر نفسك</button><button class="tab" data-tab="plan">خطة المذاكرة</button><button class="tab" data-tab="about">عن النظام</button>
+</div>
+<section id="learn" class="section active card">
+<h3>📖 اطلب شرح درس</h3>
+<div class="row"><div><label>الصف الدراسي</label><select id="grade"><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select></div><div><label>المسار / التخصص</label><select id="track"><option>الطب وعلوم الحياة</option><option>الهندسة وعلوم الحاسب</option><option>الأعمال</option><option>الآداب والفنون</option><option>لم أحدد المسار بعد</option></select></div></div>
+<label>المادة</label><select id="subject"><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>الرياضيات</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>التاريخ</option><option>الجغرافيا</option><option>الفلسفة والمنطق</option><option>علوم الحاسب</option></select>
+<label>اسم الدرس أو السؤال</label><textarea id="topic" placeholder="مثال: قوانين الحركة في الفيزياء، أو اشرح لي مفهوم..."></textarea>
+<button class="primary" onclick="explain()">جهّز طلب الشرح</button>
+<div id="learnout" class="result" style="display:none"></div>
+<p class="small">ملاحظة: هذه نسخة تجريبية تنظّم طلب الشرح ولا تتصل حاليًا بمحرك ذكاء اصطناعي خارجي. يمكن ربطها لاحقًا بمساعد تعليمي فعلي.</p>
+</section>
+<section id="quiz" class="section card">
+<h3>📝 اختبار تجريبي سريع</h3><p class="sub">أسئلة عامة للتجربة وليست امتحانًا رسميًا أو أسئلة معتمدة من الوزارة.</p>
+<div class="q"><p>1) ما ناتج 3 × 4 ؟</p><label><input type="radio" name="q1" value="0"> 7</label><label><input type="radio" name="q1" value="1"> 12</label><label><input type="radio" name="q1" value="0"> 14</label></div>
+<div class="q"><p>2) أي مما يلي يُعد مصدرًا للطاقة المتجددة؟</p><label><input type="radio" name="q2" value="1"> الطاقة الشمسية</label><label><input type="radio" name="q2" value="0"> الفحم</label><label><input type="radio" name="q2" value="0"> الغاز الطبيعي</label></div>
+<div class="q"><p>3) الجملة الاسمية تبدأ غالبًا بـ:</p><label><input type="radio" name="q3" value="1"> اسم</label><label><input type="radio" name="q3" value="0"> فعل</label><label><input type="radio" name="q3" value="0"> حرف</label></div>
+<button class="primary" onclick="gradeQuiz()">صحّح إجاباتي</button><div id="quizout" class="result" style="display:none"></div>
+</section>
+<section id="plan" class="section card">
+<h3>📅 أنشئ خطة مذاكرة بسيطة</h3><div class="row"><div><label>عدد ساعات المذاكرة يوميًا</label><select id="hours"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label>المادة التي تريد التركيز عليها</label><input id="focus" placeholder="مثال: الرياضيات"></div></div>
+<label>موعد الاختبار أو الهدف</label><input id="goal" placeholder="مثال: مراجعة الوحدة الأولى خلال أسبوع">
+<button class="primary" onclick="makePlan()">إنشاء الخطة</button><div id="planout" class="result" style="display:none"></div>
+</section>
+<section id="about" class="section card">
+<h3>عن معلّمي الذكي</h3><p>يبدأ التطبيق بالمرحلة الثانوية وفق نظام البكالوريا المصرية، مع إمكانية توسيعه لاحقًا ليشمل مراحل دراسية أخرى.</p>
+<div class="subjects"><div class="subject">🎯 اختيار الصف والمسار</div><div class="subject">📚 مواد دراسية متعددة</div><div class="subject">🧩 تدريب وتقييم ذاتي</div></div>
+<p class="small" style="margin-top:14px">تنبيه: أسماء المسارات والمواد المعروضة هنا نموذج أولي قابل للتعديل وفق أحدث دليل رسمي معتمد. لا يُعد التطبيق بديلًا عن الكتاب المدرسي أو تعليمات وزارة التربية والتعليم.</p>
+</section>
+</div>
+<div class="footer">معلّمي الذكي · نموذج أولي قابل للتطوير · يعمل من المتصفح على الهاتف والكمبيوتر</div>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+function explain(){let t=document.getElementById('topic').value.trim();if(!t){alert('اكتب اسم الدرس أو السؤال أولًا');return}let s=document.getElementById('subject').value,g=document.getElementById('grade').value,tr=document.getElementById('track').value;let o=`تم تجهيز طلبك التعليمي:\\nالصف: ${g}\\nالمسار: ${tr}\\nالمادة: ${s}\\nالموضوع: ${t}\\n\\nالخطوة التالية في النسخة المتصلة بالذكاء الاصطناعي: تقديم شرح مبسط، ثم مثال محلول، ثم 3 أسئلة للتأكد من الفهم.`;let el=document.getElementById('learnout');el.textContent=o;el.style.display='block'}
+function gradeQuiz(){let score=0;for(let i=1;i<=3;i++){let a=document.querySelector('input[name="q'+i+'"]:checked');if(a)score+=Number(a.value)}let el=document.getElementById('quizout');el.textContent=`درجتك: ${score} من 3\\n${score===3?'ممتاز! إجاباتك كلها صحيحة.':score===2?'جيد جدًا، راجع السؤال الذي أخطأت فيه.':'حاول مرة أخرى وراجع الأساسيات.'}`;el.style.display='block'}
+function makePlan(){let h=Number(document.getElementById('hours').value),f=document.getElementById('focus').value.trim()||'المواد الأساسية',g=document.getElementById('goal').value.trim()||'مراجعة الدروس الحالية';let mins=h*60;let el=document.getElementById('planout');el.textContent=`خطة يومية مقترحة (${h} ساعات):\\n• ${Math.round(mins*.4)} دقيقة: فهم ومذاكرة ${f}.\\n• ${Math.round(mins*.3)} دقيقة: حل تدريبات وأسئلة.\\n• ${Math.round(mins*.2)} دقيقة: مراجعة وتلخيص.\\n• ${Math.round(mins*.1)} دقيقة: راحة قصيرة وتنظيم المهام.\\n\\nالهدف: ${g}\\n\\nعدّل الخطة حسب جدولك ومستوى صعوبة كل مادة.`;el.style.display='block'}
+</script></body></html>
