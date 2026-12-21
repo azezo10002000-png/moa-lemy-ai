@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b55">
+  <title>معلّمي الذكي</title>
+  <style>
+    :root { font-family: Tahoma, Arial, sans-serif; color:#172b3a; background:#f3f7fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:18px; }
+    main { max-width:760px; margin:20px auto; background:white; border-radius:20px; padding:22px; box-shadow:0 8px 30px #17364a12; }
+    h1 { margin:0 0 8px; color:#123b55; }
+    .sub { color:#607482; margin:0 0 22px; }
+    .fields { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    label { display:block; font-size:14px; color:#435766; margin-bottom:6px; }
+    select, textarea, button { width:100%; border-radius:12px; border:1px solid #ccd8df; padding:12px; font:inherit; }
+    textarea { min-height:115px; resize:vertical; margin-top:8px; }
+    button { margin-top:12px; border:0; color:white; background:#12658a; font-weight:bold; cursor:pointer; }
+    button:disabled { opacity:.6; }
+    #answer { white-space:pre-wrap; line-height:1.9; background:#f4f8fa; border-radius:12px; padding:15px; margin-top:16px; min-height:55px; }
+    .note { font-size:12px; color:#71818c; margin-top:16px; }
+    @media(max-width:600px){ .fields{grid-template-columns:1fr;} main{padding:16px;} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>معلّمي الذكي</h1>
+  <p class="sub">مساعدك في الفهم والمذاكرة للمرحلة الثانوية والبكالوريا المصرية.</p>
+  <div class="fields">
+    <div><label for="grade">الصف الدراسي</label><select id="grade"><option>الأول الثانوي</option><option selected>الثاني الثانوي - البكالوريا</option><option>الثالث الثانوي - البكالوريا</option></select></div>
+    <div><label for="track">المسار</label><select id="track"><option>غير محدد</option><option>الطب وعلوم الحياة</option><option>الهندسة وعلوم الحاسب</option><option>الأعمال</option><option>الآداب والفنون</option></select></div>
+    <div><label for="subject">المادة</label><select id="subject"><option>غير محددة</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>الرياضيات</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>التاريخ</option><option>الفلسفة</option></select></div>
+  </div>
+  <label for="question" style="margin-top:18px">اكتب سؤالك أو الدرس الذي تريد شرحه</label>
+  <textarea id="question" placeholder="مثال: اشرح لي قانون ... بطريقة سهلة"></textarea>
+  <button id="send">اسأل معلّمي الذكي</button>
+  <div id="answer" aria-live="polite">ستظهر الإجابة هنا.</div>
+  <p class="note">تنبيه: راجع إجابات المساعد مع كتابك ومعلمك، خاصة في المعلومات الدراسية المهمة.</p>
+</main>
+<script>
+const send = document.getElementById("send");
+const answer = document.getElementById("answer");
+send.addEventListener("click", async () => {
+  const question = document.getElementById("question").value.trim();
+  if (!question) { answer.textContent = "اكتب سؤالك أولًا."; return; }
+  send.disabled = true;
+  send.textContent = "جارٍ التفكير...";
+  answer.textContent = "لحظة من فضلك...";
+  try {
+    const response = await fetch("/api/tutor", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question,
+        grade: document.getElementById("grade").value,
+        track: document.getElementById("track").value,
+        subject: document.getElementById("subject").value
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "تعذر تنفيذ الطلب.");
+    answer.textContent = data.answer;
+  } catch (error) {
+    answer.textContent = "تعذر الحصول على الإجابة: " + error.message;
+  } finally {
+    send.disabled = false;
+    send.textContent = "اسأل معلّمي الذكي";
+  }
+});
+</script>
+</body>
+</html>

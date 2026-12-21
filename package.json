@@ -1,0 +1,16 @@
+{
+  "name": "moalemy-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "معلّمي الذكي - مساعد تعليمي لطلاب المرحلة الثانوية والبكالوريا المصرية",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
